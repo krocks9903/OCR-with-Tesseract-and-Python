@@ -21,7 +21,7 @@ OCR-with-Tesseract-and-Python is a Python-based optical character recognition (O
   - Address
 - Reads any image format Pillow can open (tested with PNG)
 - Applies image preprocessing to improve OCR accuracy
-- Field-specific cropping for better performance
+- Field-specific cropping for better performance *(planned)*
 - Structured output (JSON, CSV) *(planned; currently prints to console)*
 - New ID formats need new regex patterns and crop regions
 
@@ -36,7 +36,17 @@ OCR-with-Tesseract-and-Python is a Python-based optical character recognition (O
 | pytesseract    | Python wrapper for Tesseract OCR engine |
 | Tesseract OCR  | Open-source text recognition engine     |
 | regex          | Pattern-based field extraction          |
-| matplotlib     | (Optional) Visualization of bounding boxes |
+| matplotlib     | Imported by the script but not used yet; must be installed for it to run |
+
+---
+
+## Setup
+
+1. Install the Tesseract OCR engine and make sure `tesseract` is on your PATH (pytesseract only wraps it).
+2. Install the Python packages: `pip install pillow pytesseract matplotlib`
+3. Run on the included sample: `python ocr_script.py fld.png`
+
+The script prints the DLN, name and address, then saves `ID_bounding_boxes_saved.png` in the current folder (overwriting the copy in the repo if you run it from here).
 
 ---
 
@@ -44,8 +54,8 @@ OCR-with-Tesseract-and-Python is a Python-based optical character recognition (O
 
 1. Load a scanned image of an ID or passport
 2. Apply grayscale, sharpening, binarization, and resizing
-3. (Optionally) crop regions like DLN, Name, DOB
-4. Run OCR using Tesseract on the full image or cropped sections
+3. Crop regions like DLN, Name, DOB *(planned)*
+4. Run OCR using Tesseract on the full image
 5. Use regex to extract meaningful fields
 6. Print or store the results in a structured format
 
@@ -63,3 +73,4 @@ Target output format. The script currently prints the DLN, name and address fiel
   "DOB": "03/03/1989",
   "EXP": "03/03/2024"
 }
+```
